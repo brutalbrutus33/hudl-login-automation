@@ -9,10 +9,13 @@ export class LoginPage {
   readonly facebookLoginButton: Locator;
   readonly appleLoginButton: Locator;
 
+  readonly emptyEmailValidationMessage: Locator;
+  readonly invalidEmailValidationMessage: Locator;
+
   // Password stage
   readonly displayedEmail: Locator;
   readonly emailEditButton: Locator;
-  readonly passwordInputField: Locator;
+  readonly passwordInput: Locator;
   readonly showPasswordButton: Locator;
   readonly forgotPasswordLink: Locator;
   readonly passwordContinueButton: Locator;
@@ -20,20 +23,23 @@ export class LoginPage {
 
   constructor(private page: Page) {
     // Email stage
-    this.emailInput = page.getByLabel('Email');
-    this.emailContinueButton = page.getByRole('button', { name: 'Continue' });
+    this.emailInput = page.getByRole('textbox', { name: 'Email' });
+    this.emailContinueButton = page.getByRole('button', { name: 'Continue', exact: true });
     this.emailCreateAccountLink = page.getByRole('link', { name: 'Create Account' });
     this.googleLoginButton = page.getByRole('button', { name: 'Continue with Google' });
     this.facebookLoginButton = page.getByRole('button', { name: 'Continue with Facebook' });
     this.appleLoginButton = page.getByRole('button', { name: 'Continue with Apple' });
+    
+    this.emptyEmailValidationMessage = page.getByText('Please enter your email address');
+    this.invalidEmailValidationMessage = page.getByText('Enter a valid email.');
 
     // Password stage
-    this.displayedEmail = page.getByLabel('');
-    this.emailEditButton = page.getByRole('button', { name: 'Edit' });
-    this.passwordInputField = page.getByLabel('Password');
+    this.displayedEmail = page.getByRole('textbox', { name: 'Email' });
+    this.emailEditButton = page.getByRole('link', { name: 'Edit email address' });
+    this.passwordInput = page.getByRole('textbox', { name: 'Password' });
     this.showPasswordButton = page.getByRole('button', { name: 'Show password' });
     this.forgotPasswordLink = page.getByRole('link', { name: 'Forgot password?' });
-    this.passwordContinueButton = page.getByRole('button', { name: 'Continue' });
+    this.passwordContinueButton = page.getByRole('button', { name: 'Continue', exact: true });
     this.passwordCreateAccountLink = page.getByRole('link', { name: 'Create Account' });
   }
 }
