@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import 'dotenv';
+import 'dotenv/config';
 
 /**
  * Read environment variables from file.
