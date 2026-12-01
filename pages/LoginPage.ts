@@ -11,12 +11,15 @@ export class LoginPage {
 
   readonly emptyEmailValidationMessage: Locator;
   readonly invalidEmailValidationMessage: Locator;
+  readonly emptyPasswordValidationMessage: Locator;
+  readonly invalidPasswordValidationMessage: Locator;
 
   // Password stage
   readonly displayedEmail: Locator;
   readonly emailEditButton: Locator;
   readonly passwordInput: Locator;
   readonly showPasswordButton: Locator;
+  readonly hidePasswordButton: Locator;
   readonly forgotPasswordLink: Locator;
   readonly passwordContinueButton: Locator;
   readonly passwordCreateAccountLink: Locator;
@@ -38,8 +41,12 @@ export class LoginPage {
     this.emailEditButton = page.getByRole('link', { name: 'Edit email address' });
     this.passwordInput = page.getByRole('textbox', { name: 'Password' });
     this.showPasswordButton = page.getByRole('button', { name: 'Show password' });
+    this.hidePasswordButton = page.getByRole('button', { name: 'Hide password' });
     this.forgotPasswordLink = page.getByRole('link', { name: 'Forgot password?' });
     this.passwordContinueButton = page.getByRole('button', { name: 'Continue', exact: true });
     this.passwordCreateAccountLink = page.getByRole('link', { name: 'Create Account' });
+  
+    this.emptyPasswordValidationMessage = page.getByText('Please enter your password');
+    this.invalidPasswordValidationMessage = page.getByText('Your email or password is incorrect. Try again.');
   }
 }
