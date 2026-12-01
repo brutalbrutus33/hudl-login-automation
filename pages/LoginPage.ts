@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 
 export class LoginPage {
   // Email stage
@@ -24,7 +24,7 @@ export class LoginPage {
   readonly passwordContinueButton: Locator;
   readonly passwordCreateAccountLink: Locator;
 
-  constructor(private page: Page) {
+  constructor(page: Page) {
     // Email stage
     this.emailInput = page.getByRole('textbox', { name: 'Email' });
     this.emailContinueButton = page.getByRole('button', { name: 'Continue', exact: true });
